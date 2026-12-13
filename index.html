@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make It Happen — Squad Quest | Bucketlistt × tumkur_team</title>
+<meta name="description" content="Turn dead group chats into booked adventures. ₹200 split-lock for your squad.">
+<meta name="theme-color" content="#080d19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-dest="dandeli" data-view="organizer">
+
+<!-- ===== intro + atmosphere layers ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-mark">▲</div>
+  <div class="loader-word">Make It Happen</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-scene" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+    <path class="r1" d="M0 620 L180 470 L320 560 L520 380 L700 540 L900 420 L1120 560 L1300 460 L1440 540 V900 H0Z"/>
+    <path class="r2" d="M0 700 L220 580 L400 660 L620 520 L820 650 L1040 560 L1240 660 L1440 600 V900 H0Z"/>
+    <path class="r3" d="M0 790 C240 730 420 820 720 770 S1200 730 1440 790 V900 H0Z"/>
+  </svg>
+</div>
+<div class="aurora a1" aria-hidden="true"></div>
+<div class="aurora a2" aria-hidden="true"></div>
+<div class="aurora a3" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="live-feed" id="liveFeed" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== top bar ===== -->
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">▲</span> Make It Happen <small>× Bucketlistt</small></a>
+  <nav class="topbar-nav" aria-label="Sections">
+    <a href="#trending">Trending</a><a href="#deadChat">Why trips die</a><a href="#how-it-works">How it works</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="view-toggle" id="viewToggle" role="group" aria-label="Switch view">
+      <button type="button" data-view="organizer" class="on">Organizer</button>
+      <button type="button" data-view="friend">Invited friend</button>
+    </div>
+    <button type="button" id="soundToggle" class="icon-btn sound" aria-pressed="true" aria-label="Sound on">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>
+        <path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/>
+        <path class="x" d="m16 9 6 6m0-6-6 6"/>
+      </svg>
+    </button>
+    <button type="button" id="resetBtn" class="icon-btn" aria-label="Reset demo" title="Reset demo">↻</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== hero ===== -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Bucketlistt × tumkur_team</span>
+    <h1 class="headline">
+      <span class="line" style="--i:0"><span>Group trips die</span></span>
+      <span class="line" style="--i:1"><span>in the <em class="shimmer">group chat.</em></span></span>
+      <span class="line" style="--i:2"><span>We make them happen.</span></span>
+    </h1>
+    <p class="lead">Pick a destination, match your vibe, and lock your squad with a <b>₹200 split-token</b> — before the “I’m in!” energy dies.</p>
+    <div class="hero-cta">
+      <a class="btn primary magnetic" href="#questPanel" id="startQuest">Start the Squad Quest →</a>
+      <a class="btn ghost" href="#deadChat">See why trips die</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="5">0</b><small>destinations</small></div>
+      <div><b data-count="15">0</b><small>packages</small></div>
+      <div><b data-count="200" data-prefix="₹">0</b><small>to lock a seat</small></div>
+    </div>
+  </div>
+
+  <div class="hero-art glow-border" id="heroArt" aria-label="Interactive adventure scene. Move the cursor and click the scene.">
+    <canvas id="heroCanvas"></canvas>
+    <span class="art-label" id="artLabel">📍 Kali River · Dandeli</span>
+    <span class="coordinates" id="coords">15.2667° N · 74.6167° E</span>
+    <span class="hero-chip c1">⚡ ₹200 locks your seat</span>
+    <span class="hero-chip c2" id="chipDest">🌊 Dandeli</span>
+    <span class="hero-chip c3">🎁 Squad perk −₹300/head</span>
+    <span class="art-hint">✦ click the scene</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>🪂 Paragliding</span><span>🌊 River Rafting</span><span>🤿 Scuba</span><span>⛺ Riverside Camping</span><span>🎈 Hot-air Balloons</span><span>🏔️ Snow Treks</span><span>🪂 Paragliding</span><span>🌊 River Rafting</span><span>🤿 Scuba</span><span>⛺ Riverside Camping</span><span>🎈 Hot-air Balloons</span><span>🏔️ Snow Treks</span>
+  </div>
+</div>
+
+<!-- ===== trending ===== -->
+<section class="trending reveal" id="trending">
+  <div class="section-head row">
+    <div><span class="eyebrow">Top 5 squad escapes</span><h2>Trending on Bucketlistt</h2></div>
+    <div class="row-btns"><button type="button" class="icon-btn" id="rowPrev" aria-label="Scroll left">‹</button><button type="button" class="icon-btn" id="rowNext" aria-label="Scroll right">›</button></div>
+  </div>
+  <div class="poster-row" id="posterRow">
+    <button type="button" class="poster tilt" data-dest="dandeli"><span class="rank">1</span><span class="poster-art"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" width="1200" height="1800" loading="lazy" decoding="async"></span><span class="poster-info"><b>Dandeli</b><small>Kali rapids · from <span data-from="dandeli"></span></small></span></button>
+    <button type="button" class="poster tilt" data-dest="goa"><span class="rank">2</span><span class="poster-art"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" width="1200" height="1800" loading="lazy" decoding="async"></span><span class="poster-info"><b>Goa</b><small>Sunset & scuba · from <span data-from="goa"></span></small></span></button>
+    <button type="button" class="poster tilt" data-dest="rishikesh"><span class="rank">3</span><span class="poster-art"><img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" width="1200" height="1800" loading="lazy" decoding="async"></span><span class="poster-info"><b>Rishikesh</b><small>Ganga & bungee · from <span data-from="rishikesh"></span></small></span></button>
+    <button type="button" class="poster tilt" data-dest="manali"><span class="rank">4</span><span class="poster-art"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" width="1200" height="1800" loading="lazy" decoding="async"></span><span class="poster-info"><b>Manali</b><small>Snow & paragliding · from <span data-from="manali"></span></small></span></button>
+    <button type="button" class="poster tilt" data-dest="jaipur"><span class="rank">5</span><span class="poster-art"><img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" width="1200" height="1800" loading="lazy" decoding="async"></span><span class="poster-info"><b>Jaipur</b><small>Dunes & ziplines · from <span data-from="jaipur"></span></small></span></button>
+  </div>
+</section>
+
+<!-- ===== group chat autopsy ===== -->
+<section class="deadchat reveal" id="deadChat">
+  <div class="section-head center">
+    <span class="eyebrow">Our Round 1 insight — playable</span>
+    <h2>Why trips die <em class="shimmer">vs.</em> Make It Happen</h2>
+    <p>Everyone says “I’m in!” — until someone asks for ₹2,500 advance. Watch both timelines.</p>
+  </div>
+  <div class="phones">
+    <div class="phone-col">
+      <h4 class="phone-tag bad">❌ Typical WhatsApp group</h4>
+      <div class="phone" id="phoneBad">
+        <div class="wa-head"><span class="wa-av">🔥</span><div><b>Goa 2026 Pakka 🔥</b><small>Riya, Kabir, Meera, Dev, Zoya, You</small></div></div>
+        <div class="wa-body" id="chatBad"></div>
+        <div class="died-badge" id="diedBadge">☠ TRIP DIED HERE · 11:47 PM</div>
+      </div>
+      <button type="button" class="btn ghost small" id="replayBad">↻ Replay</button>
+    </div>
+    <div class="phone-col">
+      <h4 class="phone-tag good">✅ With Make It Happen</h4>
+      <div class="phone" id="phoneGood">
+        <div class="wa-head"><span class="wa-av">🔥</span><div><b>Goa 2026 Pakka 🔥</b><small>Riya, Kabir, Meera, Dev, Zoya, You</small></div></div>
+        <div class="wa-body" id="chatGood"></div>
+        <div class="perk-banner" id="perkBanner">🎁 Squad Perk Unlocked · −₹300/head</div>
+      </div>
+      <button type="button" class="btn primary small" id="dropLink">Drop Make It Happen Link into Chat ⚡</button>
+    </div>
+  </div>
+  <div class="deadchat-cta"><button type="button" class="btn primary big magnetic" id="tryOwn">Try This With Your Own Squad →</button></div>
+</section>
+
+<!-- ===== squad dash mini-game ===== -->
+<section class="squad-game reveal" id="squadGame">
+  <div class="section-head center">
+    <span class="eyebrow">60 seconds · dodge excuses · rescue your squad</span>
+    <h2>Squad Dash: Save the Weekend</h2>
+    <p>Collect your friends and destination badges. Dodge the “maybe later”s and discover the spot your squad wants to explore.</p>
+  </div>
+  <div class="game-layout">
+    <div class="game-card glow-border">
+      <div class="game-topline">
+        <span class="game-label">⚡ SQUAD DASH</span>
+        <span class="game-clock">⏱ <b id="squadGameTimer">60</b>s</span>
+      </div>
+      <div class="game-progress" role="progressbar" aria-label="Seconds played" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0">
+        <i id="squadGameProgress"></i>
+      </div>
+      <div class="game-stats">
+        <span>Score <b id="squadGameLiveScore">0</b></span>
+        <span>Friends <b id="squadGameCount">0</b></span>
+        <span>Spot finds <b id="squadGameStreak">0</b></span>
+        <span>Lives <b id="squadGameLives">❤️❤️❤️</b></span>
+      </div>
+      <div class="dash-stage">
+        <canvas id="squadDashCanvas" width="900" height="360" tabindex="0" role="img" aria-label="Destination adventure game. Use left and right controls to collect adventure badges and friends while dodging excuses."></canvas>
+        <span class="dash-hint">Use ← →, A / D, or the lane buttons</span>
+      </div>
+      <p class="game-feedback" id="squadGameFeedback" aria-live="polite">Ready? Stay in the lane, grab your squad, and dodge the excuses.</p>
+      <div class="dash-controls" aria-label="Game controls">
+        <button type="button" class="btn ghost" data-lane-shift="-1" aria-label="Move left">← Left</button>
+        <button type="button" class="btn ghost" data-lane-shift="1" aria-label="Move right">Right →</button>
+      </div>
+      <button type="button" class="btn primary big game-start" id="squadGameStart">Start the 60-second dash →</button>
+      <div class="game-result" id="squadGameResult" hidden>
+        <span class="eyebrow">FINAL SCORE</span>
+        <strong id="squadGameScore">0</strong>
+        <h3 id="squadGameTitle">Squad saved!</h3>
+        <p id="squadGameSummary"></p>
+        <div class="game-result-actions">
+          <button type="button" class="btn primary" id="squadGameQuest">Plan this adventure →</button>
+          <button type="button" class="btn ghost" id="squadGameShare">Share my score ↗</button>
+        </div>
+      </div>
+    </div>
+    <aside class="game-side">
+      <span class="eyebrow">Choose your escape</span>
+      <h3>Where would your squad go?</h3>
+      <p>Pick a destination to change the course and see a matching activity.</p>
+      <div class="game-spot"><small>Your adventure match</small><strong id="squadGameSpot">—</strong></div>
+      <div class="game-destinations" role="group" aria-label="Choose a destination">
+        <button type="button" class="game-dest" data-dest="dandeli" aria-label="Dandeli">🌊<span>Dandeli</span></button>
+        <button type="button" class="game-dest" data-dest="goa" aria-label="Goa">🌅<span>Goa</span></button>
+        <button type="button" class="game-dest" data-dest="rishikesh" aria-label="Rishikesh">🌉<span>Rishikesh</span></button>
+        <button type="button" class="game-dest" data-dest="manali" aria-label="Manali">🏔️<span>Manali</span></button>
+        <button type="button" class="game-dest" data-dest="jaipur" aria-label="Jaipur">🎈<span>Jaipur</span></button>
+      </div>
+      <p class="game-note">Collectible spot badges are just for fun. No payment or booking happens in the game.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== how it works ===== -->
+<section class="how reveal" id="how-it-works">
+  <div class="section-head center"><span class="eyebrow">4 steps · under 60 seconds</span><h2>How it works</h2></div>
+  <div class="how-grid">
+    <div class="how-card tilt"><span>01</span><h3>Take the quest</h3><p>Destination, vibe, squad size — we match one of 15 real Bucketlistt activities.</p></div>
+    <div class="how-card tilt"><span>02</span><h3>See your Squad Score</h3><p>Price per head, squad perk and a verdict on how bookable your plan is.</p></div>
+    <div class="how-card tilt"><span>03</span><h3>Lock with ₹200</h3><p>Friends get an invite link and lock their spot. Every squad seat must be locked before Step 4 opens.</p></div>
+    <div class="how-card tilt"><span>04</span><h3>Book & brag</h3><p>Once every teammate locks, finish your activity booking on Bucketlistt and share the story card.</p></div>
+  </div>
+</section>
+
+<!-- ===== the app ===== -->
+<section class="app" id="app">
+  <div class="app-head">
+    <h2>Your Squad Room</h2>
+    <nav class="stepper" id="stepper" aria-label="Progress">
+      <button type="button" data-step="1" class="active"><i>1</i><span>Quest</span></button>
+      <button type="button" data-step="2"><i>2</i><span>Match</span></button>
+      <button type="button" data-step="3"><i>3</i><span>Lock</span></button>
+      <button type="button" data-step="4"><i>4</i><span>Book</span></button>
+    </nav>
+  </div>
+
+  <!-- STEP 1 -->
+  <article class="panel glow-border active" id="questPanel" data-step="1">
+    <div class="q-progress"><i id="qBar"></i></div>
+    <div class="q-steps" id="qSteps" data-dir="fwd">
+      <div class="q-step active" data-q="0">
+        <h3>Where is the squad escaping to?</h3>
+        <div class="opt-grid" id="destGrid">
+          <button type="button" class="opt tilt" data-dest="dandeli"><i>🌊</i><b>Dandeli</b><small>Rapids & jungle</small></button>
+          <button type="button" class="opt tilt" data-dest="goa"><i>🌅</i><b>Goa</b><small>Sunsets & scuba</small></button>
+          <button type="button" class="opt tilt" data-dest="rishikesh"><i>🌉</i><b>Rishikesh</b><small>Ganga & bungee</small></button>
+          <button type="button" class="opt tilt" data-dest="manali"><i>🏔️</i><b>Manali</b><small>Snow & paragliding</small></button>
+          <button type="button" class="opt tilt" data-dest="jaipur"><i>🎈</i><b>Jaipur</b><small>Dunes & ziplines</small></button>
+        </div>
+      </div>
+      <div class="q-step" data-q="1">
+        <h3>What’s the squad’s vibe?</h3>
+        <div class="opt-grid three">
+          <button type="button" class="opt tilt" data-vibe="adrenaline"><i>🔥</i><b>Adrenaline</b><small>Heart racing, hands up</small></button>
+          <button type="button" class="opt tilt" data-vibe="chill"><i>🌿</i><b>Chill</b><small>Views, food, bonfires</small></button>
+          <button type="button" class="opt tilt" data-vibe="both"><i>⚡</i><b>Both</b><small>A little of everything</small></button>
+        </div>
+      </div>
+      <div class="q-step" data-q="2">
+        <h3>Name the trip & size the squad</h3>
+        <div class="fields">
+          <label class="field">Trip name<input id="tripName" maxlength="32" autocomplete="off"></label>
+          <label class="field">Organizer name<input id="orgName" maxlength="20" autocomplete="off" value="Piyush"></label>
+          <label class="field">Squad size <output id="sizeOut">5</output>
+            <input type="range" id="sizeRange" min="2" max="12" value="5"></label>
+        </div>
+      </div>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn ghost" id="qBack">← Back</button>
+      <button type="button" class="btn primary" id="qNext">Next →</button>
+    </div>
+  </article>
+
+  <!-- STEP 2 -->
+  <article class="panel glow-border" id="resultPanel" data-step="2">
+    <div class="result-grid">
+      <div class="score-wrap"><div class="score-ring" id="scoreRing"><div><span id="scoreNum">0</span><small>Squad Score</small></div></div><p class="score-verdict" id="scoreVerdict" aria-live="polite"></p></div>
+      <div class="match">
+        <span class="eyebrow" id="matchDest">Your match</span>
+        <h3 id="pkgTitle">—</h3>
+        <p id="pkgDesc"></p>
+        <div class="pkg-meta"><span id="pkgDur"></span><span id="pkgVibe"></span></div>
+        <div class="vibe-switch" id="vibeSwitch" role="group" aria-label="Change vibe">
+          <button type="button" data-vibe="adrenaline">🔥 Adrenaline</button>
+          <button type="button" data-vibe="chill">🌿 Chill</button>
+          <button type="button" data-vibe="both">⚡ Both</button>
+        </div>
+        <div class="price-box">
+          <div><small>Per head</small><b id="pkgPrice">—</b></div>
+          <div class="hl"><small>With squad perk</small><b id="pkgPerk">—</b></div>
+          <div><small>Squad total</small><b id="pkgTotal">—</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="q-actions">
+      <button type="button" class="btn ghost" id="backToQuest">← Edit quest</button>
+      <button type="button" class="btn primary" id="toLock">Lock the squad →</button>
+    </div>
+  </article>
+
+  <!-- STEP 3 -->
+  <article class="panel glow-border" id="lockPanel" data-step="3">
+    <div class="invite-banner" id="inviteBanner" hidden></div>
+    <div class="lock-head">
+      <div><h3>Lock Seats</h3><p>₹200 per person. Reach the lock target to unlock the perk; every squad member must lock before booking opens.</p></div>
+      <div class="timer"><small>Perk expires in</small><b id="countdown">24:00:00</b></div>
+    </div>
+    <div class="pot-row">
+      <div><small>Locked</small><b id="lockCount">0/5</b></div>
+      <div><small>Group pot</small><b id="potAmount">₹0</b></div>
+      <div class="perk-status" id="perkStatus">—</div>
+    </div>
+    <div class="flake">
+      <div class="flake-top"><small>Flake meter</small><b id="flakeLabel">0%</b></div>
+      <div class="flake-bar"><i id="flakeFill"></i></div>
+    </div>
+    <form class="add-friend" id="addFriendForm" autocomplete="off">
+      <input id="addFriend" maxlength="20" placeholder="+ Add a friend from your group chat…" aria-label="Add a friend">
+      <button type="submit" class="btn small ghost">Add ↵</button>
+    </form>
+    <ul class="members" id="memberList"></ul>
+    <div class="lock-actions">
+      <button type="button" class="btn primary" id="openLock">🔒 Lock my ₹200 spot</button>
+      <button type="button" class="btn ghost" id="copyInvite">🔗 Copy invite link</button>
+      <div class="organizer-only">
+        <button type="button" class="btn ghost" id="simulateLocks">⚡ Simulate friends locking</button>
+        <label class="switch"><input type="checkbox" id="demoMode"><span></span> Demo mode</label>
+      </div>
+      <button type="button" class="btn primary" id="toBooking" disabled>Step 4 · Book on Bucketlistt →</button>
+    </div>
+    <p class="lock-gate-note" id="bookingGateNote" aria-live="polite"></p>
+  </article>
+
+  <!-- STEP 4 -->
+  <article class="panel glow-border" id="bookPanel" data-step="4">
+    <div class="book-grid">
+      <div class="receipt" id="receiptCard">
+        <div class="receipt-body" id="receiptBody"></div>
+        <div class="stamp" id="receiptStamp">SQUAD<br>LOCKED</div>
+      </div>
+      <div class="book-side">
+        <h3>🎉 Team locked. Book on Bucketlistt.</h3>
+        <p>Every squad member has locked their ₹200 spot. Complete your selected activity booking on Bucketlistt, then share the story card.</p>
+        <a class="btn primary big" id="bookLink" target="_blank" rel="noopener">Book on Bucketlistt →</a>
+        <div class="story-actions">
+          <button type="button" class="btn ghost" id="previewCard">👁 Preview Story Card</button>
+          <button type="button" class="btn ghost" id="downloadCard">⬇ Download PNG</button>
+          <button type="button" class="btn ghost" id="shareCard">📤 Share</button>
+        </div>
+        <code class="utm" id="utmLine"></code>
+      </div>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer class="footer">
+  <p>Make It Happen — Squad Quest · built by <b>tumkur_team</b> · prototype for Bucketlistt · v4 interactive world</p>
+  <button type="button" class="pill" id="impactToggle" aria-expanded="false" aria-controls="impactDrawer">📊 Bucketlistt B2B &amp; Funnel Metrics</button>
+</footer>
+
+<!-- ===== B2B drawer ===== -->
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="impactDrawer" role="dialog" aria-modal="false" aria-labelledby="impactTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div><span class="eyebrow">Mentor pitch mode</span><h3 id="impactTitle">Bucketlistt Growth &amp; B2B Impact</h3></div>
+    <button type="button" class="icon-btn" id="impactClose" aria-label="Close drawer">✕</button>
+  </div>
+  <div class="drawer-grid">
+    <section class="im-card"><h4>🛶 Guaranteed batch size</h4><p id="imBatch"></p><div class="seats" id="imSeats"></div></section>
+    <section class="im-card"><h4>🔁 Zero-CAC viral loop</h4><p id="imLoop"></p><div class="big" id="imGBV"></div><small>Estimated Gross Booking Value · CAC ₹0</small></section>
+    <section class="im-card">
+      <h4>📅 Off-peak slot steering</h4>
+      <label class="switch wide"><input type="checkbox" id="offPeakToggle"><span></span> Friday / Off-Peak Operator Slot (+₹200 extra group bonus)</label>
+      <p id="imBonus"></p>
+    </section>
+    <section class="im-card"><h4>📉 Live funnel (this squad)</h4><div id="imFunnel"></div></section>
+  </div>
+  <small class="fine">Operator capacity and slot-utilisation figures are demo assumptions, not Bucketlistt data.</small>
+</aside>
+
+<!-- ===== lock modal ===== -->
+<div class="modal" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lockTitle" hidden>
+  <div class="modal-card" id="lockCard">
+    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+    <div id="lockForm">
+      <h3 id="lockTitle">Lock your ₹200 spot</h3>
+      <div class="upi">
+        <div class="qr"><canvas id="upiQR" width="132" height="132"></canvas><div class="scan"></div></div>
+        <div><small>Paying to</small><b>bucketlistt@upi</b><small>Token amount</small><b class="amt">₹200</b></div>
+      </div>
+      <label class="field">Name of an unlocked squad member<input id="lockName" maxlength="20" autocomplete="off" placeholder="Your squad name"></label>
+      <button type="button" id="confirmLock" class="hold-btn" aria-label="Press and hold to lock 200 rupees">
+        <span class="hold-fill"></span><span class="hold-label">Press &amp; hold to lock ₹200</span>
+      </button>
+      <small class="hint">Hold for 1.2 seconds. Tap on touch devices, or press Enter, also works.</small>
+    </div>
+    <div id="lockDone" hidden>
+      <div class="mini-receipt" id="miniReceipt">
+        <b>BUCKETLISTT · SPLIT-LOCK</b>
+        <div id="miniLines"></div>
+        <div class="stamp mini">SQUAD<br>LOCKED</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== story preview modal ===== -->
+<div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-label="Story card preview" hidden>
+  <div class="modal-card preview-card">
+    <button type="button" class="modal-x" data-close aria-label="Close">✕</button>
+    <img id="storyPreview" alt="Generated story card preview" width="1080" height="1350">
+    <div class="story-actions">
+      <button type="button" class="btn primary" id="previewDownload">⬇ Download PNG</button>
+      <button type="button" class="btn ghost" id="previewShare">📤 Share</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
